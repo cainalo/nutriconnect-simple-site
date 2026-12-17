@@ -1,5 +1,5 @@
 // Peças de navegação compartilhadas pelos cabeçalhos de cada design do site (site-chrome.tsx e
-// site-chrome-designs.tsx): rolagem que recolhe as barras, cores por página e estado "ativo".
+// site-chrome.tsx): rolagem que recolhe as barras, cores por página e estado "ativo".
 import { useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { useIsDark } from "@/lib/post-type";

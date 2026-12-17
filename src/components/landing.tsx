@@ -32,8 +32,6 @@ import { LOCALES, isLocale } from "@/lib/i18n/locales";
 import { cn } from "@/lib/utils";
 import { AndroidDownloadButton } from "@/components/android-app";
 import { FAQ, FEATURES, PROFESSIONS, STEPS } from "@/components/landing-data";
-import { LandingAurora, LandingEditorial, LandingPortico, LandingVibrante } from "@/components/landing-designs";
-import { useDesignId } from "@/lib/site-design";
 
 export function Section({
   id,
@@ -495,12 +493,7 @@ function LandingNatural() {
   );
 }
 
-/** Página pública do design escolhido pelo admin. */
+/** Página pública no design clássico (Natural), o único do site. */
 export function Landing() {
-  const design = useDesignId();
-  if (design === "vibrante") return <LandingVibrante />;
-  if (design === "editorial") return <LandingEditorial />;
-  if (design === "portico") return <LandingPortico />;
-  if (design === "aurora") return <LandingAurora />;
   return <LandingNatural />;
 }

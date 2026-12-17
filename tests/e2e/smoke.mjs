@@ -1,9 +1,9 @@
 // Varredura de telas no navegador (harness com banco falso e dados sintéticos; nada de produção).
-// Para cada página sem parâmetro em src/routes, em cada design e tema pedido, confere:
+// Para cada página sem parâmetro em src/routes, no design clássico e em cada tema pedido, confere:
 // rolagem lateral, alvos de toque < 24 px (WCAG 2.5.8), erros de JavaScript e, se o axe-core
 // estiver disponível, violações WCAG A/AA (sem "document-title", que é do harness).
 //
-// Uso: npm run test:e2e -- [--designs natural,vibrante,editorial,portico,aurora] [--dark] [--widths 390,1280]
+// Uso: npm run test:e2e -- [--designs natural] [--dark] [--widths 390,1280]
 //      [--pages espaco,cardapio] [--axe]
 // Precisa de um Chromium (PLAYWRIGHT_BROWSERS_PATH ou CHROMIUM_PATH) e de playwright-core.
 import { spawn, spawnSync } from "node:child_process";

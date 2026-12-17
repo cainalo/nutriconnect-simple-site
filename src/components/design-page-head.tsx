@@ -1,7 +1,7 @@
-// Cabeçalho de página próprio de cada design do site, mostrado no topo das páginas internas
-// (Comunidades, Desafios, Acompanhamento, Painel...), inclusive no Natural; Espaço e Funções
-// já têm abertura própria. Texto, ícone e a foto da área (ou só ícones, no site sem fotos):
-// nada aqui muda o conteúdo da página.
+// Cabeçalho de página do design clássico (Natural), mostrado no topo das páginas internas
+// (Comunidades, Desafios, Acompanhamento, Painel...); Espaço e Funções já têm abertura
+// própria. Texto, ícone e a foto da área (ou só ícones, no site sem fotos): nada aqui muda
+// o conteúdo da página.
 import { useRouterState } from "@tanstack/react-router";
 import {
   Award,
@@ -33,7 +33,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTr } from "@/components/settings-ui";
-import { useDesignId } from "@/lib/site-design";
 import { useSitePhotos } from "@/lib/site-photos";
 import type { Names } from "@/lib/appearance-data";
 
@@ -404,268 +403,72 @@ function HeadPhoto({
 }
 
 export function DesignPageHead() {
-  const design = useDesignId();
   const head = useHead();
   const tr = useTr();
   const photos = useSitePhotos();
   if (!head) return null;
-  if (!photos) return <PlainHead design={design} head={head} />;
+  if (!photos) return <PlainHead head={head} />;
   const Icon = head.icon;
 
-  if (design === "natural") {
-    // Mesma linguagem da abertura de Funções: fundo de cores suaves que corre devagar, a foto da
-    // área se fundindo nele pela direita e o selo do ícone que gira de leve ao passar o mouse.
-    return (
-      <div data-design-head className="mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-        <div
-          className="nc-tile-in nc-gradient-pan group relative flex min-h-32 items-center gap-4 overflow-hidden rounded-[1.75rem] border border-border/60 p-5 shadow-soft sm:min-h-40 sm:p-7"
-          style={{
-            background: `linear-gradient(120deg, color-mix(in srgb, ${head.color} 22%, var(--card)), color-mix(in srgb, #f6c27a 22%, var(--card)), color-mix(in srgb, #9fd18c 20%, var(--card)), color-mix(in srgb, ${head.color} 16%, var(--card)))`,
-          }}
-        >
-          <HeadPhoto src={head.photo} className="w-[42%] sm:w-[58%]" fade={55} />
-          <span
-            className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white shadow-md transition duration-300 group-hover:-rotate-6 group-hover:scale-110 sm:h-14 sm:w-14"
-            style={{
-              background: `linear-gradient(145deg, ${head.color}, color-mix(in srgb, ${head.color} 70%, #000))`,
-            }}
-          >
-            <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
-          </span>
-          <div className="relative min-w-0 max-w-[60%] sm:max-w-[48%]">
-            <p className="!text-left font-display text-xl font-bold leading-tight text-foreground sm:text-3xl">
-              {tr(head.title)}
-            </p>
-            <p className="mt-1 !text-left text-sm text-foreground/80">{tr(head.text)}</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (design === "vibrante") {
-    // A foto enche a faixa e a cor da área a cobre pela esquerda, deixando a imagem aparecer à direita.
-    return (
-      <div data-design-head className="mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-        <div className="nc-tile-in group relative flex min-h-32 items-center gap-4 overflow-hidden rounded-[2rem] p-5 text-white shadow-card sm:min-h-40 sm:p-7">
-          <img
-            src={head.photo}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            className="nc-kenburns pointer-events-none absolute inset-0 h-full w-full object-cover"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background: `linear-gradient(100deg, ${head.color} 30%, color-mix(in srgb, ${head.color} 60%, transparent) 62%, color-mix(in srgb, ${head.color} 15%, transparent))`,
-            }}
-          />
-          <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/25 backdrop-blur-sm transition duration-300 group-hover:-rotate-6 group-hover:scale-110 sm:h-14 sm:w-14">
-            <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
-          </span>
-          <div className="relative min-w-0 max-w-[65%] sm:max-w-[50%]">
-            <p className="!text-left font-display text-xl font-black text-white drop-shadow sm:text-3xl">
-              {tr(head.title)}
-            </p>
-            <p className="!text-left text-sm text-white/95 drop-shadow">{tr(head.text)}</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (design === "portico") {
-    return (
-      <div data-design-head data-ev-page-head className="nc-tile-in mx-auto w-full max-w-6xl px-4 pt-5 sm:px-6 lg:px-8">
-        <section className="ev-page-masthead" aria-label={tr(["Cabeçalho da seção", "Section header", "Cabecera de sección", "En-tête de rubrique"])}>
-          <div className="ev-page-masthead-copy">
-            <div className="ev-page-kicker"><span className="ev-page-kicker-mark" />{tr(["UM ESPAÇO PARA COMPARTILHAR", "A SPACE TO SHARE", "UN ESPACIO PARA COMPARTIR", "UN ESPACE À PARTAGER"])}</div>
-            <p className="ev-page-title">{tr(head.title)}</p>
-            <p className="ev-page-description">{tr(head.text)}</p>
-            <div className="ev-page-annotation"><span>NutriConnect</span><span className="ev-page-annotation-line" /><span>{tr(["ALIMENTAÇÃO EM COMUNIDADE", "FOOD IN COMMUNITY", "ALIMENTACIÓN EN COMUNIDAD", "L’ALIMENTATION EN COMMUNAUTÉ"])}</span></div>
-          </div>
-          <div className="ev-page-visual" style={{ backgroundColor: head.color }}>
-            <div className="ev-page-visual-number">NC <span>—</span> CADERNO DE COMUNIDADE</div>
-            <img src={head.photo} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            <div className="ev-page-visual-stamp"><Icon className="h-7 w-7" strokeWidth={1.6} aria-hidden="true" /></div>
-            <div className="ev-page-visual-foot">{tr(["IDEIAS QUE NUTREM", "IDEAS THAT NOURISH", "IDEAS QUE NUTREN", "DES IDÉES QUI NOURRISSENT"])}</div>
-          </div>
-        </section>
-        <div className="ev-page-masthead-rule" aria-hidden="true"><span /><span /><span /></div>
-      </div>
-    );
-  }
-
-  if (design === "editorial") {
-    // A foto entra como gravura de jornal: tons de sépia e moldura fina, sob o título.
-    return (
-      <div data-design-head className="nc-tile-in mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-        <div className="border-y-4 border-double border-foreground py-3 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent">
-            {tr(["Seção", "Section", "Sección", "Rubrique"])}
-          </p>
-          <p className="mt-1 !text-center font-display text-3xl font-bold leading-none sm:text-4xl">
-            {tr(head.title)}
-          </p>
-          <p className="mt-1.5 !text-center text-sm italic text-muted-foreground">
-            {tr(head.text)}
-          </p>
-          <div className="relative mt-3 h-28 overflow-hidden border border-foreground sm:h-40">
-            <img
-              src={head.photo}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className="nc-kenburns absolute inset-0 h-full w-full object-cover contrast-110 grayscale sepia-[.45]"
-            />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // aurora: a foto fica dentro da cápsula de vidro, do lado direito.
+  // Mesma linguagem da abertura de Funções: fundo de cores suaves que corre devagar, a foto da
+  // área se fundindo nele pela direita e o selo do ícone que gira de leve ao passar o mouse.
   return (
     <div data-design-head className="mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-      <div className="nc-tile-in group relative flex min-h-24 items-center gap-3 overflow-hidden rounded-full border border-foreground/10 bg-card/60 py-3 pl-3 pr-6 shadow-xl backdrop-blur-xl sm:min-h-28">
-        <HeadPhoto src={head.photo} className="w-[40%] sm:w-[50%]" fade={60} />
+      <div
+        className="nc-tile-in nc-gradient-pan group relative flex min-h-32 items-center gap-4 overflow-hidden rounded-[1.75rem] border border-border/60 p-5 shadow-soft sm:min-h-40 sm:p-7"
+        style={{
+          background: `linear-gradient(120deg, color-mix(in srgb, ${head.color} 22%, var(--card)), color-mix(in srgb, #f6c27a 22%, var(--card)), color-mix(in srgb, #9fd18c 20%, var(--card)), color-mix(in srgb, ${head.color} 16%, var(--card)))`,
+        }}
+      >
+        <HeadPhoto src={head.photo} className="w-[42%] sm:w-[58%]" fade={55} />
         <span
-          className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full text-white shadow-md transition duration-300 group-hover:-rotate-6 group-hover:scale-110 sm:h-14 sm:w-14"
-          style={{ background: head.color }}
+          className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white shadow-md transition duration-300 group-hover:-rotate-6 group-hover:scale-110 sm:h-14 sm:w-14"
+          style={{
+            background: `linear-gradient(145deg, ${head.color}, color-mix(in srgb, ${head.color} 70%, #000))`,
+          }}
         >
-          <Icon className="h-6 w-6" />
+          <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
         </span>
-        <div className="relative min-w-0 max-w-[60%] sm:max-w-[50%]">
-          <p className="!text-left font-display text-lg font-semibold text-primary sm:text-2xl">
+        <div className="relative min-w-0 max-w-[60%] sm:max-w-[48%]">
+          <p className="!text-left font-display text-xl font-bold leading-tight text-foreground sm:text-3xl">
             {tr(head.title)}
           </p>
-          <p className="!text-left text-xs text-muted-foreground sm:text-sm">{tr(head.text)}</p>
+          <p className="mt-1 !text-left text-sm text-foreground/80">{tr(head.text)}</p>
         </div>
       </div>
     </div>
   );
 }
 
-/** Versão anterior, sem foto (Admin → Design e imagens → "Site anterior"). */
-function PlainHead({ design, head }: { design: string; head: HeadDef }) {
+/** Versão sem foto (Admin → Imagens do site → "Site anterior"). */
+function PlainHead({ head }: { head: HeadDef }) {
   const tr = useTr();
   const Icon = head.icon;
 
-  if (design === "natural") {
-    // Mesma linguagem da abertura de Funções: fundo de cores suaves que corre devagar, ícones
-    // flutuando e o selo do ícone que gira de leve ao passar o mouse.
-    return (
-      <div data-design-head className="mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-        <div
-          className="nc-tile-in nc-gradient-pan group relative flex items-center gap-4 overflow-hidden rounded-[1.75rem] border border-border/60 p-4 shadow-soft sm:p-5"
-          style={{
-            background: `linear-gradient(120deg, color-mix(in srgb, ${head.color} 22%, var(--card)), color-mix(in srgb, #f6c27a 22%, var(--card)), color-mix(in srgb, #9fd18c 20%, var(--card)), color-mix(in srgb, ${head.color} 16%, var(--card)))`,
-          }}
-        >
-          <Floaters icon={Icon} color={head.color} />
-          <span
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white shadow-md transition duration-300 group-hover:-rotate-6 group-hover:scale-110"
-            style={{
-              background: `linear-gradient(145deg, ${head.color}, color-mix(in srgb, ${head.color} 70%, #000))`,
-            }}
-          >
-            <Icon className="h-6 w-6" />
-          </span>
-          <div className="relative min-w-0">
-            <p className="!text-left font-display text-xl font-bold leading-tight text-foreground sm:text-2xl">
-              {tr(head.title)}
-            </p>
-            <p className="mt-0.5 !text-left text-sm text-foreground/75">{tr(head.text)}</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (design === "vibrante") {
-    return (
-      <div data-design-head className="mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-        <div
-          className="nc-tile-in group relative flex items-center gap-4 overflow-hidden rounded-[2rem] p-4 text-white shadow-card sm:p-5"
-          style={{
-            background: `linear-gradient(120deg, ${head.color}, color-mix(in srgb, ${head.color} 70%, #000))`,
-          }}
-        >
-          <Floaters icon={Icon} color={head.color} light />
-          <Icon className="nc-floaty pointer-events-none absolute -right-3 -top-3 h-28 w-28 text-white/15" />
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/25 transition duration-300 group-hover:-rotate-6 group-hover:scale-110">
-            <Icon className="h-6 w-6" />
-          </span>
-          <div className="relative min-w-0">
-            <p className="!text-left font-display text-xl font-black text-white sm:text-2xl">
-              {tr(head.title)}
-            </p>
-            <p className="!text-left text-sm text-white/90">{tr(head.text)}</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (design === "portico") {
-    return (
-      <div data-design-head data-ev-page-head className="nc-tile-in mx-auto w-full max-w-6xl px-4 pt-5 sm:px-6 lg:px-8">
-        <section className="ev-page-masthead ev-page-masthead--plain" aria-label={tr(["Cabeçalho da seção", "Section header", "Cabecera de sección", "En-tête de rubrique"])}>
-          <div className="ev-page-masthead-copy">
-            <div className="ev-page-kicker"><span className="ev-page-kicker-mark" />{tr(["UM ESPAÇO PARA COMPARTILHAR", "A SPACE TO SHARE", "UN ESPACIO PARA COMPARTIR", "UN ESPACE À PARTAGER"])}</div>
-            <p className="ev-page-title">{tr(head.title)}</p>
-            <p className="ev-page-description">{tr(head.text)}</p>
-            <div className="ev-page-annotation"><span>NutriConnect</span><span className="ev-page-annotation-line" /><span>{tr(["ALIMENTAÇÃO EM COMUNIDADE", "FOOD IN COMMUNITY", "ALIMENTACIÓN EN COMUNIDAD", "L’ALIMENTATION EN COMMUNAUTÉ"])}</span></div>
-          </div>
-          <div className="ev-page-visual ev-page-visual--plain" style={{ backgroundColor: head.color }}>
-            <div className="ev-page-visual-number">NC <span>—</span> CADERNO DE COMUNIDADE</div>
-            <div className="ev-page-plain-graphic" aria-hidden="true"><Icon className="h-12 w-12 sm:h-16 sm:w-16" strokeWidth={1.3} /></div>
-            <div className="ev-page-visual-foot">{tr(["IDEIAS QUE NUTREM", "IDEAS THAT NOURISH", "IDEAS QUE NUTREN", "DES IDÉES QUI NOURRISSENT"])}</div>
-          </div>
-        </section>
-        <div className="ev-page-masthead-rule" aria-hidden="true"><span /><span /><span /></div>
-      </div>
-    );
-  }
-
-  if (design === "editorial") {
-    return (
-      <div data-design-head className="nc-tile-in mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-        <div className="border-y-4 border-double border-foreground py-3 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent">
-            {tr(["Seção", "Section", "Sección", "Rubrique"])}
-          </p>
-          <p className="mt-1 !text-center font-display text-3xl font-bold leading-none sm:text-4xl">
-            {tr(head.title)}
-          </p>
-          <p className="mt-1.5 !text-center text-sm italic text-muted-foreground">
-            {tr(head.text)}
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  // aurora
+  // Mesma linguagem da abertura de Funções: fundo de cores suaves que corre devagar, ícones
+  // flutuando e o selo do ícone que gira de leve ao passar o mouse.
   return (
     <div data-design-head className="mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-      <div className="nc-tile-in group relative flex items-center gap-3 overflow-hidden rounded-full border border-foreground/10 bg-card/60 py-2 pl-2 pr-6 shadow-xl backdrop-blur-xl">
+      <div
+        className="nc-tile-in nc-gradient-pan group relative flex items-center gap-4 overflow-hidden rounded-[1.75rem] border border-border/60 p-4 shadow-soft sm:p-5"
+        style={{
+          background: `linear-gradient(120deg, color-mix(in srgb, ${head.color} 22%, var(--card)), color-mix(in srgb, #f6c27a 22%, var(--card)), color-mix(in srgb, #9fd18c 20%, var(--card)), color-mix(in srgb, ${head.color} 16%, var(--card)))`,
+        }}
+      >
         <Floaters icon={Icon} color={head.color} />
         <span
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition duration-300 group-hover:-rotate-6 group-hover:scale-110"
-          style={{ background: head.color }}
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white shadow-md transition duration-300 group-hover:-rotate-6 group-hover:scale-110"
+          style={{
+            background: `linear-gradient(145deg, ${head.color}, color-mix(in srgb, ${head.color} 70%, #000))`,
+          }}
         >
-          <Icon className="h-5 w-5" />
+          <Icon className="h-6 w-6" />
         </span>
         <div className="relative min-w-0">
-          <p className="!text-left font-display text-lg font-semibold text-primary">
+          <p className="!text-left font-display text-xl font-bold leading-tight text-foreground sm:text-2xl">
             {tr(head.title)}
           </p>
-          <p className="!text-left truncate text-xs text-muted-foreground">{tr(head.text)}</p>
+          <p className="mt-0.5 !text-left text-sm text-foreground/75">{tr(head.text)}</p>
         </div>
       </div>
     </div>

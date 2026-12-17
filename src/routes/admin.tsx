@@ -16,7 +16,6 @@ import {
   useAiRejectionsSummary,
 } from "@/components/admin/sections-ai-rejections";
 import { ClinicalDemoPanel, SiteFeaturesSection } from "@/components/admin/sections-site-features";
-import { SiteDesignSection } from "@/components/admin/sections-site-design";
 import { SitePhotosSection } from "@/components/admin/sections-site-photos";
 import { DocsSection } from "@/components/admin/sections-docs";
 import { QualitySection } from "@/components/admin/sections-quality";
@@ -202,12 +201,7 @@ function AdminPage() {
               </div>
             )}
             {section === "site_nina" && <SiteNinaSection />}
-            {section === "site_design" && (
-              <div className="space-y-4">
-                <SiteDesignSection />
-                <SitePhotosSection />
-              </div>
-            )}
+            {section === "site_design" && <SitePhotosSection />}
             {section === "financeiro" && <FinanceSection />}
             {section === "mercados" && <MarketsSection />}
             {section === "recompensas" && <RewardsSection />}
