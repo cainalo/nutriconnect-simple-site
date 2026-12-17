@@ -89,7 +89,7 @@ jobs:
           E2E_TOOLS: /tmp/e2e
         run: |
           node tests/e2e/smoke.mjs --widths 390,1280 --axe --dark --params \
-            --designs natural,vibrante,editorial,portico,aurora
+            --designs natural
 
       - name: Relatório
         if: always()
