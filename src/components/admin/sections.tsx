@@ -159,7 +159,7 @@ export const SECTIONS: SectionDef[] = [
   },
   {
     id: "site_design",
-    label: ["Design e imagens", "Design and images", "Diseño e imágenes", "Design et images"],
+    label: ["Imagens do site", "Site images", "Imágenes del sitio", "Images du site"],
     icon: Palette,
     group: ["Site", "Site", "Sitio", "Site"],
   },

@@ -85,7 +85,7 @@ profissionais (não agora).
 Decisões do dono: visual primeiro; **mínimo de IA possível** em novas ideias (preferir recursos
 determinísticos); um commit por item, autônomo.
 
-### Designs do site (reformulado em 15/10)
+### Designs do site (reformulado em 15/10; designs alternativos removidos em 17/12/2026 a pedido do dono — fica só o clássico Natural)
 
 Os designs **não** são só cores: cada um é um "site recriado por outro designer", com as mesmas
 funcionalidades, mas navegação, menus, posição das coisas e estilo de página próprios. O seletor

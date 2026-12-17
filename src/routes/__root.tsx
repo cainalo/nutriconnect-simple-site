@@ -23,7 +23,6 @@ import { usePushSync } from "../hooks/use-push-sync";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { APPEARANCE_INIT_SCRIPT, initAppearance } from "../lib/appearance";
-import { DESIGN_INIT_SCRIPT, useSiteDesign } from "../lib/site-design";
 import { LANG_INIT_SCRIPT, LOCALE_EVENT, initI18n, loadLocale } from "../lib/i18n";
 import { installTitleTranslation } from "../lib/page-titles";
 import { listenAppLinks } from "@/lib/native";
@@ -33,6 +32,10 @@ import { ConfirmHost } from "@/components/confirm-action";
 import { onIdentityChange } from "@/lib/auth";
 import { resetSessionCache } from "@/lib/session-cache";
 import { useTr } from "@/components/settings-ui";
+
+// Designs alternativos foram removidos (só o clássico Natural fica): limpa a escolha antiga
+// salva no navegador e qualquer atributo data-design, para ninguém ficar num visual que não existe.
+const LEGACY_DESIGN_CLEANUP_SCRIPT = `(function(){try{localStorage.removeItem("nc_site_design");document.documentElement.removeAttribute("data-design");var f=document.getElementById("site-favicon");if(f){f.href="/favicon.png";f.type="image/png";}}catch(e){}})();`;
 
 function NotFoundComponent() {
   const tr = useTr();
@@ -151,7 +154,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;700;900&family=Nunito:wght@400;600;700&family=Lora:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Poppins:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&family=UnifrakturCook:wght@700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;700;900&family=Nunito:wght@400;600;700&family=Lora:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Poppins:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", id: "site-favicon", href: "/favicon.png", type: "image/png" },
@@ -160,7 +163,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     // Aplica o tema e o idioma salvos antes da primeira pintura, para não piscar o padrão.
     scripts: [
-      { children: DESIGN_INIT_SCRIPT },
+      { children: LEGACY_DESIGN_CLEANUP_SCRIPT },
       { children: APPEARANCE_INIT_SCRIPT },
       { children: LANG_INIT_SCRIPT },
     ],
@@ -186,9 +189,7 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** Aplica o design do site escolhido pelo admin; precisa ficar dentro do QueryClientProvider. */
-function SiteDesignSync() {
-  useSiteDesign();
+function HydratedMark() {
   useEffect(() => {
     document.documentElement.setAttribute("data-hydrated", "");
   }, []);
@@ -213,7 +214,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteDesignSync />
+      <HydratedMark />
       <FeatureGate>
         <Outlet />
       </FeatureGate>

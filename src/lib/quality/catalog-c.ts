@@ -468,13 +468,10 @@ export const CATALOG_C: CatalogItem[] = [
       ],
       [
         "admin-design",
-        "Design e imagens",
+        "Imagens do site",
         "site_design",
-        "Design do site e versão com ou sem fotos.",
-        [
-          "Natural, Vibrante, Editorial ou Aurora: testar e publicar",
-          "Imagens do site: com fotos ou versão anterior",
-        ],
+        "Versão do site com ou sem fotos, no design clássico.",
+        ["Imagens do site: com fotos ou versão anterior"],
       ],
       [
         "admin-financeiro",
@@ -512,17 +509,19 @@ export const CATALOG_C: CatalogItem[] = [
         ["Filtro por pessoa, ação ou detalhe"],
       ],
     ] as [string, string, string, string, string[]][]
-  ).map(([id, title, secao, summary, features]): CatalogItem => ({
-    id,
-    kind: "pagina",
-    area: "admin",
-    title: `Admin: ${title}`,
-    route: `/admin?secao=${secao}`,
-    audience: ADMIN,
-    summary,
-    features,
-    howTo: [`Abra o Admin e escolha ${title} no menu lateral`],
-  })),
+  ).map(
+    ([id, title, secao, summary, features]): CatalogItem => ({
+      id,
+      kind: "pagina",
+      area: "admin",
+      title: `Admin: ${title}`,
+      route: `/admin?secao=${secao}`,
+      audience: ADMIN,
+      summary,
+      features,
+      howTo: [`Abra o Admin e escolha ${title} no menu lateral`],
+    }),
+  ),
 
   // ───────────── Institucional ─────────────
   {

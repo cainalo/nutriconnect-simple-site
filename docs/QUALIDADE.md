@@ -71,7 +71,7 @@ Use notas inteiras de 0 a 10; 10 só quando não há nada a melhorar naquele cri
 
 - Seguir as regras do dono em `PROXIMOS-PASSOS.md` (simetria, sem cara de IA, animado, 4 idiomas,
   trabalhar na `main`, nunca subir para a `prod` sem ordem).
-- Avaliar nos **quatro designs** (Natural, Vibrante, Editorial, Aurora) e nos modos claro e escuro
+- Avaliar no **design clássico (Natural)**, o único do site, nos modos claro e escuro
   pelo menos uma vez por item.
-- Avaliar com e sem as fotos do site (Admin → Design e imagens → Imagens do site).
+- Avaliar com e sem as fotos do site (Admin → Imagens do site).
 - Nota média do item = média dos critérios avaliados; nota da área = média dos itens.

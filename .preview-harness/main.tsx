@@ -67,8 +67,6 @@ function Arts() {
     </div>
   );
 }
-const design = q.get("d");
-if (design) document.documentElement.setAttribute("data-design", design);
 if (q.get("dark")) document.documentElement.classList.add("dark");
 document.documentElement.setAttribute("data-hydrated", "");
 function RouterApp({ children }: { children: any }) {
@@ -90,7 +88,6 @@ function RailDemo() {
   return <div className="flex justify-between gap-6 p-6">{col("left")}<div className="flex-1 rounded-3xl border bg-card p-6">Conteúdo da página</div>{col("right")}</div>;
 }
 import { FeedShell } from "@/components/feed-shell";
-import { EspacoIntro } from "@/components/espaco-intro";
 import { PostCardFrame } from "@/components/post-card-frame";
 function FeedDemo() {
   const post = (
@@ -100,7 +97,7 @@ function FeedDemo() {
       <p className="text-sm leading-relaxed text-justify">Uma receita simples para o dia a dia, com ingredientes frescos e pouca complicação, pensada para quem tem pouco tempo e quer comer bem.</p>
     </PostCardFrame>
   );
-  const pages = [{ id: "geral", label: "Geral", content: <div><EspacoIntro themeTitle="Cozinha de Verdade: Menos Rótulos, Mais Frescor" />{post}</div> }, { id: "tema", label: "Tema", content: <div>{post}</div> }];
+  const pages = [{ id: "geral", label: "Geral", content: <div>{post}</div> }, { id: "tema", label: "Tema", content: <div>{post}</div> }];
   return <RouterApp><FeedShell pages={pages as any} wings={q.get("wings") ? { left: <div>L</div>, right: <div>R</div> } : undefined} /></RouterApp>;
 }
 function FormDemo() {

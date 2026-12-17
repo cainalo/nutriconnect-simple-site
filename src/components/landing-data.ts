@@ -1,5 +1,5 @@
 // Textos e listas da página pública, compartilhados pelas versões de cada design (landing.tsx e
-// landing-designs.tsx).
+// landing.tsx).
 import {
   Activity,
   Apple,
